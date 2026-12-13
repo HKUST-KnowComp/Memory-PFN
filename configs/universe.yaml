@@ -1,0 +1,58 @@
+# Memory-PFN-Universe: one vocabulary-agnostic reader shared across backbones
+
+name: memory_pfn_universe
+
+backbone:
+  train_models:
+    - mistralai/Mistral-7B-v0.3
+    - meta-llama/Llama-2-7b-hf
+    - 01-ai/Yi-1.5-6B
+  hook: final_mlp_input
+  hidden_dim: 4096
+
+model:
+  arch: universal_minimal
+  input_dim: 4096
+  d_model: 512
+  n_cross_layers: 4
+  n_heads: 8
+  dropout: 0.05
+  ptr_topk: 512
+  cos_scale_init: 12.0
+
+data:
+  training_tokens: 12_600_000
+  block_tokens: 512
+
+support:
+  max_neighbor_blocks: 4
+  p_empty: 0.10
+  p_two_neighbors: 0.30
+  p_four_neighbors: 0.60
+
+objective:
+  kl_alpha: 0.4
+  joint_nll_weight: 0.55
+  joint_nll_lambda: 0.35
+  teacher_topk: 64
+
+optim:
+  optimizer: adamw
+  betas: [0.9, 0.95]
+  lr: 2.0e-4
+  lr_floor: 2.0e-5
+  warmup_steps: 200
+  weight_decay: 0.05
+  grad_clip: 1.0
+  precision: bf16
+  steps: 6000
+  batch_size: 2
+  grad_accum: 4
+  ortho_prob: 1.0
+  seed: 42
+  sampler_seed: 1337
+
+experiments:
+  - single_mistral_ortho0
+  - single_mistral_ortho100
+  - universal_3model_ortho100

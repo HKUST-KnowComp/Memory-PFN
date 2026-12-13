@@ -1,0 +1,156 @@
+[
+  {
+    "file": "memory-pfn-gpt2-large.pt",
+    "bytes": 634143075,
+    "sha256": "a74a41b9b6b6f80f7d09d033e987b09e4decfb430730e2acf8e56ad533b87182",
+    "top_level_keys": [
+      "config",
+      "model_state_dict",
+      "unified_gate_7d",
+      "val_rec"
+    ],
+    "state_dict_key": "model_state_dict",
+    "n_tensors": 124,
+    "n_params_in_state_dict": 158525657,
+    "config": {
+      "arch": "minimal",
+      "input_dim": 1280,
+      "d_model": 512,
+      "vocab_size": 50257,
+      "n_cross_layers": 6,
+      "n_heads": 8,
+      "use_ctx_meta": true,
+      "use_ctx_znorm": true,
+      "ptr_topk": 512,
+      "norm_ctx_inputs": false,
+      "use_cosine_prior": true,
+      "use_cos_stats": true
+    },
+    "has_gate": true
+  },
+  {
+    "file": "memory-pfn-mistral-7b.pt",
+    "bytes": 1288430937,
+    "sha256": "2a62c7de71ae9403b1831e9e5d76fc28c7ead1078dbd992d7a23f9423b904386",
+    "top_level_keys": [
+      "config",
+      "model",
+      "unified_gate_7d",
+      "val_rec"
+    ],
+    "state_dict_key": "model",
+    "n_tensors": 126,
+    "n_params_in_state_dict": 322097544,
+    "config": {
+      "arch": "minimal",
+      "input_dim": 4096,
+      "d_model": 512,
+      "vocab_size": 32768,
+      "n_cross_layers": 6,
+      "n_heads": 8,
+      "use_ctx_meta": true,
+      "use_ctx_znorm": true,
+      "ptr_topk": 512,
+      "norm_ctx_inputs": true,
+      "use_cosine_prior": true,
+      "use_cos_stats": true
+    },
+    "has_gate": true
+  },
+  {
+    "file": "memory-pfn-universe-1llm.pt",
+    "bytes": 189588049,
+    "sha256": "a1d082c3a9c021caf90bc5f3bb29055f4c7cb8782de1ccb854965ea8b8e57b88",
+    "top_level_keys": [
+      "config",
+      "exp_name",
+      "learned_cos_scale",
+      "model",
+      "train_min",
+      "trainable_params"
+    ],
+    "state_dict_key": "model",
+    "n_tensors": 96,
+    "n_params_in_state_dict": 47389833,
+    "config": {
+      "arch": "universal_minimal",
+      "input_dim": 4096,
+      "d_model": 512,
+      "n_cross_layers": 4,
+      "n_heads": 8,
+      "ptr_topk": 512
+    },
+    "has_gate": false
+  },
+  {
+    "file": "memory-pfn-universe-3llm.pt",
+    "bytes": 189588049,
+    "sha256": "ae6ebed0c3aa6ef4d99f729837c0e2652a8bc4ecbcd8d2bad7d4d65848c7b20e",
+    "top_level_keys": [
+      "config",
+      "exp_name",
+      "learned_cos_scale",
+      "model",
+      "train_min",
+      "trainable_params"
+    ],
+    "state_dict_key": "model",
+    "n_tensors": 96,
+    "n_params_in_state_dict": 47389833,
+    "config": {
+      "arch": "universal_minimal",
+      "input_dim": 4096,
+      "d_model": 512,
+      "n_cross_layers": 4,
+      "n_heads": 8,
+      "ptr_topk": 512
+    },
+    "has_gate": false
+  },
+  {
+    "file": "memory-pfn-universe-1llm-norot.pt",
+    "bytes": 189588049,
+    "sha256": "840f16948733986d077b9589413f965d9ad30bf4a6f421799fbaa071eff2fc83",
+    "top_level_keys": [
+      "config",
+      "exp_name",
+      "learned_cos_scale",
+      "model",
+      "train_min",
+      "trainable_params"
+    ],
+    "state_dict_key": "model",
+    "n_tensors": 96,
+    "n_params_in_state_dict": 47389833,
+    "config": {
+      "arch": "universal_minimal",
+      "input_dim": 4096,
+      "d_model": 512,
+      "n_cross_layers": 4,
+      "n_heads": 8,
+      "ptr_topk": 512
+    },
+    "has_gate": false
+  },
+  {
+    "file": "memory-pfn-mistral-7b-gate.pt",
+    "bytes": 4473,
+    "sha256": "29f21aae8bcbd83e63dbfca7214e873ec2742f8182f3158bd052bc3d9f7cdff1",
+    "top_level_keys": [
+      "arch",
+      "entropy_scale",
+      "gate",
+      "hidden_dim",
+      "in_dim"
+    ],
+    "state_dict_key": "gate",
+    "n_tensors": 6,
+    "n_params_in_state_dict": 303,
+    "config": {
+      "arch": "AdaptiveGate",
+      "in_dim": 7,
+      "hidden_dim": 32
+    },
+    "has_gate": true
+  }
+]

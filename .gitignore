@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+runs/
+data/
+*.log
+*.tmp
+*.pt
+*.mmap
+*.npy
+*.npz
+.dry_run/

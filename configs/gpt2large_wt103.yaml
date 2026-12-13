@@ -1,0 +1,67 @@
+# Memory-PFN on GPT2-large (paper Section 5.1, Table 1 and Figure 3).
+
+name: memory_pfn_gpt2_large
+
+backbone:
+  model: gpt2-large
+  hook: final_mlp_input
+  hidden_dim: 1280
+
+model:
+  arch: minimal
+  input_dim: 1280
+  d_model: 512
+  vocab_size: 50257
+  n_cross_layers: 6
+  n_heads: 8
+  dropout: 0.1
+  use_ctx_meta: true
+  use_ctx_znorm: true
+  ptr_topk: 512
+  norm_ctx_inputs: false
+  use_cosine_prior: true
+  cos_scale_init: 12.0
+  use_cos_stats: true
+
+data:
+  corpus: wikitext-103
+  training_tokens: 117_700_000
+  block_tokens: 512
+  chunk_len: 256
+
+support:
+  max_context: 16384
+  p_empty: 0.05
+  p_corpus: 0.50
+  p_hybrid: 0.25
+  p_local: 0.20
+
+objective:
+  kl_alpha: 0.4
+  joint_nll_weight: 0.55
+  joint_nll_lambda: 0.35
+  teacher_topk: 64
+
+optim:
+  optimizer: adamw
+  betas: [0.9, 0.95]
+  lr: 2.0e-4
+  lr_floor: 1.0e-5
+  warmup_frac: 0.03
+  weight_decay: 0.01
+  grad_clip: 1.0
+  precision: bf16
+  epochs: 2
+  batch_blocks: 2
+  grad_accum: 4
+  ortho_prob: 0.5
+  ortho_episodic_only: false
+  seed: 42
+
+gate:
+  in_dim: 7
+  hidden_dim: 32
+  lam_min: 0.005
+  lam_max: 0.95
+  fit_steps: 350
+  fit_lr: 0.03
